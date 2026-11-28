@@ -1,0 +1,39 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body { @apply bg-paper text-ink font-ui antialiased; overflow-x: hidden; }
+  :focus-visible { @apply outline-2 outline-offset-2 outline-moss; }
+  ::selection { @apply bg-saffron/60; }
+}
+
+@layer components {
+  .field { @apply w-full rounded-md border border-line bg-white px-3 py-2.5 text-sm transition-shadow focus:border-moss focus:outline-none focus:ring-4 focus:ring-moss/20; }
+
+  .btn { @apply relative inline-flex items-center justify-center overflow-hidden rounded-md px-4 py-2.5 text-sm font-semibold transition-all duration-300 hover:-translate-y-0.5 active:translate-y-0 disabled:opacity-60 disabled:hover:translate-y-0; }
+  .btn-primary { @apply btn bg-ink text-paper hover:bg-moss hover:shadow-lg hover:shadow-moss/30; }
+  .btn-ghost { @apply btn border border-line bg-white text-ink hover:border-ink hover:shadow-md; }
+  .btn-danger { @apply btn bg-red-700 text-white hover:bg-red-800 hover:shadow-lg hover:shadow-red-700/30; }
+
+  /* underline that grows from the left on hover */
+  .link-grow { @apply relative; }
+  .link-grow::after { content: ''; @apply absolute -bottom-0.5 left-0 h-0.5 w-full origin-left scale-x-0 bg-saffron transition-transform duration-300; }
+  .link-grow:hover::after, .link-grow.active::after { @apply scale-x-100; }
+}
+
+/* headline words slide up from behind a mask */
+.word-mask { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: 0.12em; margin-bottom: -0.12em; }
+.word-mask > span { display: inline-block; will-change: transform; }
+
+/* shine sweep used on cards */
+.shine::before {
+  content: ''; position: absolute; inset: 0; z-index: 2; pointer-events: none;
+  background: linear-gradient(115deg, transparent 35%, rgba(255,255,255,.35) 50%, transparent 65%);
+  transform: translateX(-120%); transition: transform .8s ease;
+}
+.shine:hover::before { transform: translateX(120%); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
